@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOOKFLOW | ค้นหาและจองบริการ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f7fb;color:#17283e}
+header{background:linear-gradient(135deg,#102940,#245b80);color:white;padding:28px 18px 35px}
+main{max-width:700px;margin:auto;padding:18px}
+.brand{font-weight:900;letter-spacing:1px;font-size:22px}
+.sub{opacity:.8;font-size:13px}
+h1{font-size:27px;margin:24px 0 8px}
+input,select,button{font:inherit;border-radius:12px;padding:13px;border:1px solid #d7e0eb;width:100%}
+input{margin-top:18px}
+button{background:#176fbd;color:#fff;border:0;font-weight:700;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:15px 0}
+.chips button{white-space:nowrap;width:auto;background:#e6edf7;color:#203e5b;padding:10px 14px}
+.chips button.active{background:#176fbd;color:white}
+.card{background:white;border-radius:18px;padding:18px;margin:13px 0;box-shadow:0 5px 22px #17283e0d}
+.icon{font-size:36px}
+.muted{color:#66788c;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:800}
+.tag{color:#c18a13}
+#detail,#done{display:none}
+.back{background:#e6edf7;color:#203e5b;margin-bottom:15px}
+.service{padding:12px;border:1px solid #dce5ee;border-radius:12px;margin:8px 0}
+footer{text-align:center;padding:28px;color:#748396;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">✦ BOOKFLOW</div>
+<div class="sub">ค้นพบร้านที่ใช่ จองง่ายในที่เดียว</div>
+<h1>วันนี้อยากใช้บริการอะไร?</h1>
+<p>ค้นหาร้านตัดผม ทำเล็บ สักลาย และบริการใกล้ตัว</p>
+<input id="search" placeholder="🔎 ค้นหาชื่อร้านหรือบริการ..." oninput="render()">
+</header>
+<main>
+<section id="home">
+<div class="chips">
+<button onclick="filter('all')" class="active" data-c="all">ทั้งหมด</button>
+<button onclick="filter('hair')" data-c="hair">💈 ตัดผม</button>
+<button onclick="filter('nail')" data-c="nail">💅 ทำเล็บ</button>
+<button onclick="filter('tattoo')" data-c="tattoo">🖋️ สักลาย</button>
+<button onclick="filter('car')" data-c="car">🚗 ล้างรถ</button>
+</div>
+<h2>ร้านตัวอย่าง</h2>
+<div id="results"></div>
+</section>
+<section id="detail">
+<button class="back" onclick="goHome()">← กลับไปค้นหาร้าน</button>
+<div class="card">
+<div id="detailBody"></div>
+<label>เลือกบริการ</label>
+<select id="service"></select>
+<p>วันที่ต้องการ</p>
+<input id="date" type="date" style="margin:0">
+<p>เวลา</p>
+<select id="time">
+<option>09:00</option>
+<option>10:00</option>
+<option>11:00</option>
+<option>13:00</option>
+<option>14:00</option>
+<option>15:00</option>
+<option>16:00</option>
+</select>
+<p>ชื่อผู้จอง (ทดลอง)</p>
+<input id="customer" placeholder="เช่น คุณเอ" style="margin:0">
+<p></p>
+<button onclick="book()">ยืนยันการจองจำลอง</button>
+</div>
+</section>
+<section id="done" class="card"></section>
+</main>
+<footer>BOOKFLOW DEMO · ร้าน ราคา และรีวิวทั้งหมดเป็นข้อมูลสมมุติ · ไม่มีฐานข้อมูลจริง</footer>
+<script>
+const shops=[
+{name:'PONG BARBER STUDIO',cat:'hair',emoji:'💈',area:'พัทลุง',price:150,review:'★★★★★ 4.9 (รีวิวจำลอง)',services:[['ตัดผมชาย',150],['ตัดผม + สระ',250]]},
+{name:'BLOOM NAIL STUDIO',cat:'nail',emoji:'💅',area:'ควนขนุน',price:199,review:'★★★★★ 4.8 (รีวิวจำลอง)',services:[['ทาสีเจล',199],['เพ้นท์เล็บ',399]]},
+{name:'INK THEORY TATTOO',cat:'tattoo',emoji:'🖋️',area:'หาดใหญ่',price:800,review:'★★★★★ 4.9 (รีวิวจำลอง)',services:[['ปรึกษาออกแบบลาย',0],['สักลายเล็ก เริ่มต้น',800]]},
+{name:'SHINE CAR WASH',cat:'car',emoji:'🚗',area:'พัทลุง',price:120,review:'★★★★★ 4.7 (รีวิวจำลอง)',services:[['ล้างรถ',120],['ล้าง + ดูดฝุ่น',250]]}
+];
+let cat='all',selected=0;
+const $=id=>document.getElementById(id);
+function filter(c){
+cat=c;
+document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('active',b.dataset.c===c));
+render();
+}
+function render(){
+let q=$('search').value.trim().toLowerCase();
+let matches=shops.map((s,i)=>({...s,i})).filter(s=>
+(cat==='all'||s.cat===cat)&&
+(s.name.toLowerCase().includes(q)||s.area.toLowerCase().includes(q)||
+({hair:'ตัดผม',nail:'ทำเล็บ',tattoo:'สักลาย',car:'ล้างรถ'}[s.cat]).includes(q)));
+$('results').innerHTML=matches.length?
+matches.map(s=>`<article class="card">
+<div class="icon">${s.emoji}</div>
+<h3>${s.name}</h3>
+<p class="muted">📍 ${s.area} · ${s.review}</p>
+<div class="row">
+<span class="price">เริ่ม ${s.price} บาท</span>
+<button style="width:auto" onclick="openShop(${s.i})">ดูร้าน / จอง</button>
+</div></article>`).join(''):
+'<p class="muted">ไม่พบร้านในข้อมูลตัวอย่าง</p>';
+}
+function openShop(i){
+selected=i;
+let s=shops[i];
+$('detailBody').innerHTML=`<div class="icon">${s.emoji}</div>
+<h2>${s.name}</h2>
+<p class="muted">📍 ${s.area}</p>
+<p class="tag">${s.review}</p>
+<p>ผลงานและข้อมูลร้านเป็นตัวอย่างสำหรับการพัฒนา BOOKFLOW</p>
+<h3>รายการบริการ</h3>
+${s.services.map(x=>`<div class="service">${x[0]} — ${x[1]} บาท</div>`).join('')}`;
+$('service').innerHTML=s.services.map((x,j)=>`<option value="${j}">${x[0]} · ${x[1]} บาท</option>`).join('');
+$('home').style.display='none';
+$('detail').style.display='block';
+$('done').style.display='none';
+window.scrollTo(0,0);
+}
+function goHome(){
+$('home').style.display='block';
+$('detail').style.display='none';
+$('done').style.display='none';
+}
+function book(){
+let d=$('date').value,n=$('customer').value.trim();
+if(!d||!n){alert('กรุณาเลือกวันที่และใส่ชื่อทดลอง');return}
+let s=shops[selected],v=s.
+services[+$('service').value];
+$('detail').style.display='none';
+$('done').style.display='block';
+$('done').innerHTML=`<h2>✅ จองสำเร็จ (จำลอง)</h2>
+<p><b>${s.name}</b></p>
+<p>${v[0]} · ${v[1]} บาท</p>
+<p>วันที่ ${d} เวลา ${$('time').value}</p>
+<p>ผู้จอง: ${n.replaceAll('<','&lt;')}</p>
+<p class="muted">นี่เป็นเพียงการสาธิต ไม่มีการส่งข้อมูลไปยังร้านจริง และข้อมูลจะไม่ถูกบันทึก</p>
+<button onclick="goHome()">กลับหน้าแรก</button>`;
+window.scrollTo(0,0);
+}
+$('date').min=new Date().toISOString().slice(0,10);
+render();
+</script>
+</body>
+</html>

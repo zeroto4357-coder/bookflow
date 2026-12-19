@@ -2,150 +2,81 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BOOKFLOW | ค้นหาและจองบริการ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123c35">
+<title>BOOKFLOW — จองทุกบริการในที่เดียว</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#f4f7fb;color:#17283e}
-header{background:linear-gradient(135deg,#102940,#245b80);color:white;padding:28px 18px 35px}
-main{max-width:700px;margin:auto;padding:18px}
-.brand{font-weight:900;letter-spacing:1px;font-size:22px}
-.sub{opacity:.8;font-size:13px}
-h1{font-size:27px;margin:24px 0 8px}
-input,select,button{font:inherit;border-radius:12px;padding:13px;border:1px solid #d7e0eb;width:100%}
-input{margin-top:18px}
-button{background:#176fbd;color:#fff;border:0;font-weight:700;cursor:pointer}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:15px 0}
-.chips button{white-space:nowrap;width:auto;background:#e6edf7;color:#203e5b;padding:10px 14px}
-.chips button.active{background:#176fbd;color:white}
-.card{background:white;border-radius:18px;padding:18px;margin:13px 0;box-shadow:0 5px 22px #17283e0d}
-.icon{font-size:36px}
-.muted{color:#66788c;font-size:14px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.price{font-weight:800}
-.tag{color:#c18a13}
-#detail,#done{display:none}
-.back{background:#e6edf7;color:#203e5b;margin-bottom:15px}
-.service{padding:12px;border:1px solid #dce5ee;border-radius:12px;margin:8px 0}
-footer{text-align:center;padding:28px;color:#748396;font-size:12px}
+:root{--ink:#172e29;--muted:#61736d;--green:#13735b;--dark:#123c35;--paper:#f3f6f3;--white:#fff;--line:#dce6df;--gold:#a66c12;--radius:20px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #58a88d;outline-offset:2px}button{border:0}a{color:var(--green)}.shell{max-width:1050px;margin:auto;padding:0 20px 106px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 0 15px}.brand{font-weight:900;font-size:24px;letter-spacing:-1.2px;display:flex;align-items:center;gap:9px}.mark{background:var(--green);color:white;border-radius:12px;display:grid;place-items:center;width:36px;height:36px;font-size:21px}.location{border:1px solid var(--line);background:white;border-radius:24px;padding:9px 14px;color:var(--ink);font-size:14px}.demo{font-size:13px;background:#fff3d8;color:#765018;border-radius:10px;padding:9px 13px;margin-bottom:16px}.hero{border-radius:24px;padding:28px;background:linear-gradient(125deg,#123c35,#1e775d);color:white;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-36px;top:-65px;border:35px solid #ffffff13;width:220px;height:220px;border-radius:50%;pointer-events:none}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.3;margin:0 0 10px;max-width:600px}.hero p{color:#d5eae2;margin:0 0 22px}.search{display:flex;background:white;color:var(--ink);border-radius:13px;padding:5px;align-items:center;gap:8px;position:relative;z-index:1}.search span{padding-left:10px;font-size:20px}.search input{width:100%;min-width:0;border:0;background:transparent;padding:10px 4px;outline:0}.search button{white-space:nowrap}.primary,.secondary,.small,.danger{border-radius:12px;min-height:44px;padding:10px 17px;font-weight:700}.primary{background:var(--green);color:white}.secondary{background:#e6eee8;color:var(--dark)}.danger{background:#fbe9e6;color:#a1372a}.small{background:white;color:var(--green);border:1px solid var(--line);font-size:14px}.wide{width:100%}.section{margin-top:26px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}h2,h3,p{overflow-wrap:anywhere}h2{font-size:22px;margin:0}h3{font-size:18px;margin:0}p{margin:8px 0}.muted{color:var(--muted);font-size:14px}.link{background:transparent;color:var(--green);font-weight:bold;padding:10px 0}.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.category{min-width:0;background:white;border:1px solid var(--line);border-radius:16px;padding:14px 5px;text-align:center;color:var(--ink);font-size:14px}.category b{display:block;font-size:26px;margin-bottom:4px}.category.on{background:#dceee5;border-color:#78ba9e;color:#195e49;font-weight:750}.shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.shop,.panel,.plan,.booking{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.photo{height:150px;position:relative;background:linear-gradient(135deg,#23483c,#8ab59e);display:grid;place-items:center;overflow:hidden}.photo.big{height:240px}.photo .symbol{font-size:58px;opacity:.8}.photo img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}.photo:has(img) .symbol{opacity:.2}.heart{position:absolute;top:10px;right:10px;background:#fffffff2;border-radius:50%;height:43px;width:43px;font-size:23px;color:#a43d4b;z-index:2}.shopinfo{padding:15px}.shopinfo h3{font-size:17px}.rating{color:#79510b;font-size:14px;font-weight:700}.shop-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.price{font-weight:850;font-size:18px}.shop-foot button{flex:1;min-width:92px}.panel,.plan,.booking{padding:20px;margin:12px 0}.form{display:grid;gap:13px}.field{display:grid;gap:6px;font-weight:700;font-size:14px}input,select{max-width:100%;border:1px solid #cddbd1;padding:12px;border-radius:11px;background:white;color:var(--ink);min-height:46px}input:disabled{opacity:.7}.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:10;padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -7px 32px #25382b0b}.nav-inner{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}.nav button{display:grid;justify-items:center;gap:1px;padding:6px 2px;background:white;color:var(--muted);font-size:12px;border-radius:13px}.nav b{font-size:22px;line-height:1.2}.nav button.active{background:#deeee5;color:#12654f;font-weight:800}.tag{display:inline-block;padding:4px 10px;border-radius:20px;background:#e5f3ea;color:#155e47;font-size:13px;font-weight:750}.tag.gold{background:#fff0ca;color:#815409}.back{background:transparent;color:var(--green);font-weight:bold;padding:10px 0}.empty{text-align:center;padding:34px;border:1px dashed #b8cabd;border-radius:18px;color:var(--muted);background:white}.pricebig{font-size:36px;font-weight:900;line-height:1.3}.pricebig small{font-size:14px;font-weight:500;color:var(--muted)}.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.plan{margin:0;display:flex;flex-direction:column;gap:10px}.plan.featured{border:2px solid var(--green);background:#f4fcf7}.plan ul{margin:0 0 8px;padding:0;list-style:none;flex:1;font-size:14px}.plan li{margin:8px 0}.plan li:before{content:"✓ ";color:var(--green);font-weight:800}.switch{display:flex;background:#e4ece6;border-radius:13px;padding:4px;gap:4px;margin:14px 0}.switch button{flex:1;background:transparent;color:var(--muted);padding:10px;border-radius:10px;font-weight:700}.switch button.on{background:white;color:var(--green);box-shadow:0 2px 4px #203b2614}.avatar{width:62px;height:62px;border-radius:22px;background:#dcefe3;display:grid;place-items:center;font-size:30px}.profile-row{display:flex;align-items:center;gap:14px}.action-list{display:grid;gap:10px}.action-list button{display:flex;justify-content:space-between;text-align:left;background:white;border:1px solid var(--line);border-radius:13px;padding:15px;color:var(--ink);font-weight:700}.booking-top{display:flex;align-items:start;justify-content:space-between;gap:8px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{padding:14px;background:white;border-radius:15px;border:1px solid var(--line)}.stat strong{display:block;font-size:25px}.stat span{font-size:13px;color:var(--muted)}.barrow{display:grid;grid-template-columns:70px 1fr 35px;gap:10px;align-items:center;margin:10px 0}.bar{height:9px;border-radius:8px;background:#e4eee6;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px;background:var(--green)}.toast{position:fixed;bottom:93px;left:50%;transform:translateX(-50%);max-width:calc(100% - 30px);background:var(--dark);color:white;border-radius:14px;padding:12px 18px;z-index:30;box-shadow:0 4px 20px #0003}.toast[hidden]{display:none}.notice{background:#f4f8f5;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}.owner-actions{display:flex;gap:8px;flex-wrap:wrap}.owner-actions button{flex:1}.footer-note{font-size:12px;color:var(--muted);padding:20px 0;text-align:center}.service-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}.service-row:last-child{border-bottom:0}.receipt{max-width:550px;margin:30px auto;text-align:center}.receipt .avatar{margin:auto}.booking h3{margin-bottom:4px}.pill-row{display:flex;gap:7px;flex-wrap:wrap}.date-time{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.shell{padding:0 14px 100px}.top{padding-top:16px}.brand{font-size:21px}.location{font-size:12px;padding:8px 10px}.hero{padding:22px 18px}.hero h1{font-size:28px}.categories{gap:6px}.category{font-size:12px;padding:10px 3px}.category b{font-size:23px}.shops{grid-template-columns:1fr;gap:12px}.shop{display:grid;grid-template-columns:128px 1fr}.photo{height:100%;min-height:156px}.photo.big{height:210px}.shopinfo{padding:12px}.shopinfo h3{font-size:16px}.shop-foot{gap:4px}.shop-foot button{font-size:13px;min-height:38px;padding:8px}.price{font-size:16px}.rating{font-size:12px}.plan-grid{grid-template-columns:1fr}.panel,.plan,.booking{padding:17px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}.stat span{font-size:12px}.date-time{grid-template-columns:1fr}.hero .primary{padding:10px}.nav button{font-size:11px}.nav b{font-size:21px}}
 </style>
 </head>
 <body>
-<header>
-<div class="brand">✦ BOOKFLOW</div>
-<div class="sub">ค้นพบร้านที่ใช่ จองง่ายในที่เดียว</div>
-<h1>วันนี้อยากใช้บริการอะไร?</h1>
-<p>ค้นหาร้านตัดผม ทำเล็บ สักลาย และบริการใกล้ตัว</p>
-<input id="search" placeholder="🔎 ค้นหาชื่อร้านหรือบริการ..." oninput="render()">
-</header>
-<main>
-<section id="home">
-<div class="chips">
-<button onclick="filter('all')" class="active" data-c="all">ทั้งหมด</button>
-<button onclick="filter('hair')" data-c="hair">💈 ตัดผม</button>
-<button onclick="filter('nail')" data-c="nail">💅 ทำเล็บ</button>
-<button onclick="filter('tattoo')" data-c="tattoo">🖋️ สักลาย</button>
-<button onclick="filter('car')" data-c="car">🚗 ล้างรถ</button>
+<div class="shell">
+<header class="top"><div class="brand"><span class="mark">↗</span>BOOKFLOW</div><button id="location" class="location" onclick="goto('search')">📍 พัทลุง / หาดใหญ่</button></header>
+<div class="demo">ต้นแบบเพื่อทดลอง · ข้อมูลร้านและรีวิวสมมุติ · ไม่รับชำระเงินจริง</div>
+<main id="app"></main>
+<footer class="footer-note">BOOKFLOW V2.0 · ข้อมูลทดลองบันทึกในเบราว์เซอร์นี้เท่านั้น</footer>
 </div>
-<h2>ร้านตัวอย่าง</h2>
-<div id="results"></div>
-</section>
-<section id="detail">
-<button class="back" onclick="goHome()">← กลับไปค้นหาร้าน</button>
-<div class="card">
-<div id="detailBody"></div>
-<label>เลือกบริการ</label>
-<select id="service"></select>
-<p>วันที่ต้องการ</p>
-<input id="date" type="date" style="margin:0">
-<p>เวลา</p>
-<select id="time">
-<option>09:00</option>
-<option>10:00</option>
-<option>11:00</option>
-<option>13:00</option>
-<option>14:00</option>
-<option>15:00</option>
-<option>16:00</option>
-</select>
-<p>ชื่อผู้จอง (ทดลอง)</p>
-<input id="customer" placeholder="เช่น คุณเอ" style="margin:0">
-<p></p>
-<button onclick="book()">ยืนยันการจองจำลอง</button>
-</div>
-</section>
-<section id="done" class="card"></section>
-</main>
-<footer>BOOKFLOW DEMO · ร้าน ราคา และรีวิวทั้งหมดเป็นข้อมูลสมมุติ · ไม่มีฐานข้อมูลจริง</footer>
+<nav class="nav" aria-label="เมนูหลัก"><div class="nav-inner">
+<button data-nav="home" onclick="goto('home')"><b>⌂</b>หน้าแรก</button>
+<button data-nav="search" onclick="goto('search')"><b>⌕</b>ค้นหา</button>
+<button data-nav="bookings" onclick="goto('bookings')"><b>▣</b>คิวของฉัน</button>
+<button data-nav="membership" onclick="goto('membership')"><b>✦</b>สมาชิก</button>
+<button data-nav="profile" onclick="goto('profile')"><b>☺</b>โปรไฟล์</button>
+</div></nav>
+<div class="toast" id="toast" aria-live="polite" hidden></div>
 <script>
-const shops=[
-{name:'PONG BARBER STUDIO',cat:'hair',emoji:'💈',area:'พัทลุง',price:150,review:'★★★★★ 4.9 (รีวิวจำลอง)',services:[['ตัดผมชาย',150],['ตัดผม + สระ',250]]},
-{name:'BLOOM NAIL STUDIO',cat:'nail',emoji:'💅',area:'ควนขนุน',price:199,review:'★★★★★ 4.8 (รีวิวจำลอง)',services:[['ทาสีเจล',199],['เพ้นท์เล็บ',399]]},
-{name:'INK THEORY TATTOO',cat:'tattoo',emoji:'🖋️',area:'หาดใหญ่',price:800,review:'★★★★★ 4.9 (รีวิวจำลอง)',services:[['ปรึกษาออกแบบลาย',0],['สักลายเล็ก เริ่มต้น',800]]},
-{name:'SHINE CAR WASH',cat:'car',emoji:'🚗',area:'พัทลุง',price:120,review:'★★★★★ 4.7 (รีวิวจำลอง)',services:[['ล้างรถ',120],['ล้าง + ดูดฝุ่น',250]]}
-];
-let cat='all',selected=0;
 const $=id=>document.getElementById(id);
-function filter(c){
-cat=c;
-document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('active',b.dataset.c===c));
-render();
-}
-function render(){
-let q=$('search').value.trim().toLowerCase();
-let matches=shops.map((s,i)=>({...s,i})).filter(s=>
-(cat==='all'||s.cat===cat)&&
-(s.name.toLowerCase().includes(q)||s.area.toLowerCase().includes(q)||
-({hair:'ตัดผม',nail:'ทำเล็บ',tattoo:'สักลาย',car:'ล้างรถ'}[s.cat]).includes(q)));
-$('results').innerHTML=matches.length?
-matches.map(s=>`<article class="card">
-<div class="icon">${s.emoji}</div>
-<h3>${s.name}</h3>
-<p class="muted">📍 ${s.area} · ${s.review}</p>
-<div class="row">
-<span class="price">เริ่ม ${s.price} บาท</span>
-<button style="width:auto" onclick="openShop(${s.i})">ดูร้าน / จอง</button>
-</div></article>`).join(''):
-'<p class="muted">ไม่พบร้านในข้อมูลตัวอย่าง</p>';
-}
-function openShop(i){
-selected=i;
-let s=shops[i];
-$('detailBody').innerHTML=`<div class="icon">${s.emoji}</div>
-<h2>${s.name}</h2>
-<p class="muted">📍 ${s.area}</p>
-<p class="tag">${s.review}</p>
-<p>ผลงานและข้อมูลร้านเป็นตัวอย่างสำหรับการพัฒนา BOOKFLOW</p>
-<h3>รายการบริการ</h3>
-${s.services.map(x=>`<div class="service">${x[0]} — ${x[1]} บาท</div>`).join('')}`;
-$('service').innerHTML=s.services.map((x,j)=>`<option value="${j}">${x[0]} · ${x[1]} บาท</option>`).join('');
-$('home').style.display='none';
-$('detail').style.display='block';
-$('done').style.display='none';
-window.scrollTo(0,0);
-}
-function goHome(){
-$('home').style.display='block';
-$('detail').style.display='none';
-$('done').style.display='none';
-}
-function book(){
-let d=$('date').value,n=$('customer').value.trim();
-if(!d||!n){alert('กรุณาเลือกวันที่และใส่ชื่อทดลอง');return}
-let s=shops[selected],v=s.
-services[+$('service').value];
-$('detail').style.display='none';
-$('done').style.display='block';
-$('done').innerHTML=`<h2>✅ จองสำเร็จ (จำลอง)</h2>
-<p><b>${s.name}</b></p>
-<p>${v[0]} · ${v[1]} บาท</p>
-<p>วันที่ ${d} เวลา ${$('time').value}</p>
-<p>ผู้จอง: ${n.replaceAll('<','&lt;')}</p>
-<p class="muted">นี่เป็นเพียงการสาธิต ไม่มีการส่งข้อมูลไปยังร้านจริง และข้อมูลจะไม่ถูกบันทึก</p>
-<button onclick="goHome()">กลับหน้าแรก</button>`;
-window.scrollTo(0,0);
-}
-$('date').min=new Date().toISOString().slice(0,10);
+const CATS=[['all','✨','ทั้งหมด'],['hair','💈','ทำผม'],['nail','💅','ทำเล็บ'],['tattoo','🖋️','สักลาย'],['car','🚗','ล้างรถ']];
+const SHOPS=[
+{id:1,name:'PONG BARBER STUDIO',cat:'hair',area:'พัทลุง',rating:'4.9',reviews:48,emoji:'💈',image:'https://images.unsplash.com/photo-1703792686658-24e62d626ed2?auto=format&fit=crop&w=700&q=75',desc:'ร้านตัดผมสไตล์โมเดิร์น ตัดแต่งทรงตามความต้องการ (ร้านสมมุติ)',services:[['ตัดผมชาย',150,30],['ตัดผม + สระ',250,45]]},
+{id:2,name:'BLOOM NAIL STUDIO',cat:'nail',area:'ควนขนุน',rating:'4.8',reviews:32,emoji:'💅',image:'https://images.unsplash.com/photo-1659391542239-9648f307c0b1?auto=format&fit=crop&w=700&q=75',desc:'ดูแลเล็บและออกแบบสีเจลตามสไตล์ของคุณ (ร้านสมมุติ)',services:[['ทาสีเจล',199,45],['เพ้นท์เล็บ',399,75]]},
+{id:3,name:'INK THEORY TATTOO',cat:'tattoo',area:'หาดใหญ่',rating:'4.9',reviews:27,emoji:'🖋️',image:'',desc:'สตูดิโอออกแบบลายเฉพาะบุคคล นัดปรึกษาก่อนเริ่มงาน (ร้านสมมุติ)',services:[['ปรึกษาออกแบบลาย',0,30],['สักลายเล็ก เริ่มต้น',800,60]]},
+{id:4,name:'SHINE CAR WASH',cat:'car',area:'พัทลุง',rating:'4.7',reviews:41,emoji:'🚗',image:'https://i0.wp.com/picjumbo.com/wp-content/uploads/washing-white-suv-in-self-service-car-wash-with-a-wap-hose-free-photo.jpg?quality=80&w=600',desc:'ดูแลรถยนต์ ล้างภายนอกและทำความสะอาดภายใน (ร้านสมมุติ)',services:[['ล้างรถ',120,30],['ล้าง + ดูดฝุ่น',250,60]]}
+];
+const defaults={profile:null,plan:'FREE',billing:'month',shopPlan:'FREE',shopBilling:'month',favorites:[],bookings:[],ownerName:'PONG BARBER STUDIO',ownerShop:1};
+let saved={};try{saved=JSON.parse(localStorage.getItem('bookflow-v2')||'{}')||{}}catch(e){}
+let data={...defaults,...saved};
+function save(){try{localStorage.setItem('bookflow-v2',JSON.stringify(data))}catch(e){toast('เบราว์เซอร์ไม่สามารถบันทึกข้อมูลได้')}}
+let page='home',cat='all',query='',sort='recommended',area='all',shopId=1,billing='month',audience='customer',ownerTab='overview',lastBooking=null,receiptFrom='bookings';
+const money=n=>Number(n).toLocaleString('th-TH');
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function today(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function fmt(s){let d=new Date(s+'T00:00:00');return Number.isNaN(d.getTime())?s:d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+function goto(p){page=p;render();window.scrollTo(0,0)}
+function nav(){let active=['detail','book'].includes(page)?'search':page==='receipt'?'bookings':['owner','signup','favorites'].includes(page)?'profile':page;document.querySelectorAll('[data-nav]').forEach(b=>{b.classList.toggle('active',b.dataset.nav===active);b.setAttribute('aria-current',b.dataset.nav===active?'page':'false')})}
+function categories(){return '<div class="categories">'+CATS.map(c=>'<button class="category '+(c[0]===cat?'on':'')+'" onclick="chooseCat(\''+c[0]+'\')"><b>'+c[1]+'</b>'+c[2]+'</button>').join('')+'</div>'}
+function chooseCat(c){cat=c;goto('search')}
+function searchBox(){return '<form class="search" onsubmit="event.preventDefault();query=this.elements.q.value;goto(\'search\')"><span>⌕</span><input aria-label="ค้นหาร้านหรือบริการ" name="q" value="'+esc(query)+'" placeholder="ค้นหาร้าน บริการ หรือจังหวัด"><button class="primary">ค้นหา</button></form>'}
+function photo(s,big=false){return '<div class="photo '+(big?'big':'')+'"><span class="symbol">'+s.emoji+'</span>'+(s.image?'<img src="'+s.image+'" alt="ภาพประกอบบริการ" loading="lazy" onerror="this.remove()">':'')+'<button aria-label="บันทึกร้านโปรด" aria-pressed="'+data.favorites.includes(s.id)+'" class="heart" onclick="favorite('+s.id+')">'+(data.favorites.includes(s.id)?'♥':'♡')+'</button></div>'}
+function favorite(id){let y=data.favorites.includes(id);data.favorites=y?data.favorites.filter(x=>x!==id):[...data.favorites,id];save();render();toast(y?'นำออกจากร้านโปรดแล้ว':'บันทึกร้านโปรดแล้ว')}
+function card(s){return '<article class="shop">'+photo(s)+'<div class="shopinfo"><h3>'+esc(s.name)+'</h3><div class="muted">📍 '+s.area+' · '+CATS.find(c=>c[0]===s.cat)[2]+'</div><div class="rating">★ '+s.rating+' ('+s.reviews+' รีวิวจำลอง)</div><div class="shop-foot"><span class="price">฿'+money(Math.min(...s.services.map(x=>x[1])))+'+</span><button class="primary" onclick="openShop('+s.id+')">ดูร้าน / จอง</button></div></div></article>'}
+function cards(list){return list.length?'<div class="shops">'+list.map(card).join('')+'</div>':'<div class="empty">ไม่พบร้านตามเงื่อนไขที่เลือก</div>'}
+function home(){return '<section class="hero"><h1>หาเวลาที่ใช่<br>จองร้านที่ถูกใจ</h1><p>ค้นหาและนัดหมายบริการในพื้นที่ของคุณ</p>'+searchBox()+'</section><section class="section"><div class="section-head"><h2>เลือกบริการ</h2></div>'+categories()+'</section><section class="section"><div class="section-head"><h2>ร้านแนะนำ</h2><button class="link" onclick="cat=\'all\';query=\'\';area=\'all\';goto(\'search\')">ดูทั้งหมด</button></div>'+cards(SHOPS)+'</section><section class="panel" style="margin-top:24px;background:#e4f1e8"><h2>✦ BOOKFLOW PLUS</h2><p>ทดลองสิทธิพิเศษและคูปองสมาชิก เริ่ม ฿49/เดือน</p><button class="primary wide" onclick="audience=\'customer\';goto(\'membership\')">ดูสิทธิสมาชิก</button></section>'}
+function search(){let list=SHOPS.filter(s=>(cat==='all'||s.cat===cat)&&(area==='all'||s.area===area)&&[s.name,s.area,CATS.find(c=>c[0]===s.cat)[2],...s.services.map(x=>x[0])].join(' ').toLowerCase().includes(query.toLowerCase().trim()));if(sort==='price')list.sort((a,b)=>Math.min(...a.services.map(x=>x[1]))-Math.min(...b.services.map(x=>x[1])));if(sort==='rating')list.sort((a,b)=>Number(b.rating)-Number(a.rating));return '<h2>ค้นหาร้าน</h2><div class="panel">'+searchBox()+'</div>'+categories()+'<div class="panel form"><label class="field">พื้นที่<select onchange="area=this.value;render()">'+[['all','ทุกพื้นที่'],['พัทลุง','พัทลุง'],['ควนขนุน','ควนขนุน'],['หาดใหญ่','หาดใหญ่']].map(x=>'<option value="'+x[0]+'" '+(area===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label><label class="field">เรียงตาม<select onchange="sort=this.value;render()">'+[['recommended','แนะนำ'],['price','ราคาเริ่มต้นต่ำสุด'],['rating','คะแนนสูงสุด']].map(x=>'<option value="'+x[0]+'" '+(sort===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label><button class="secondary" onclick="query=\'\';cat=\'all\';area=\'all\';sort=\'recommended\';render()">ล้างตัวกรอง</button></div><div class="section-head"><h2>พบ '+list.length+' ร้าน</h2></div>'+cards(list)}
+function openShop(id){shopId=id;goto('detail')}
+function currentShop(){return SHOPS.find(s=>s.id===shopId)||SHOPS[0]}
+function detail(){const s=currentShop();return '<button class="back" onclick="goto(\'search\')">กลับไปค้นหา</button><div class="shop">'+photo(s,true)+'<div class="shopinfo"><span class="tag">ร้านตัวอย่าง</span><h2>'+s.name+'</h2><p class="muted">📍 '+s.area+' · เปิด 09:00–17:00 (จำลอง)</p><p class="rating">★ '+s.rating+' · '+s.reviews+' รีวิวจำลอง</p><p>'+s.desc+'</p></div></div><section class="panel"><h2>บริการและราคา</h2>'+s.services.map((x,i)=>'<div class="service-row"><div><b>'+x[0]+'</b><div class="muted">'+x[2]+' นาที</div></div><b>฿'+money(x[1])+'</b></div>').join('')+'<button class="primary wide" onclick="goto(\'book\')">เลือกวันและจองคิว</button></section><section class="panel"><h2>รีวิวตัวอย่าง</h2><p class="rating">★★★★★</p><p>“บริการดี นัดเวลาได้สะดวก”</p><p class="muted">ข้อความสมมุติเพื่อแสดงรูปแบบรีวิว</p></section>'}
+function book(){const s=currentShop();return '<button class="back" onclick="goto(\'detail\')">กลับไปหน้าร้าน</button><h2>จองคิวกับ '+s.name+'</h2><div class="panel"><form class="form" onsubmit="makeBooking(event)"><label class="field">บริการ<select name="service" required onchange="updateBookingPrice(this.form)">'+s.services.map((x,i)=>'<option value="'+i+'">'+x[0]+' · ฿'+x[1]+' · '+x[2]+' นาที</option>').join('')+'</select></label><div class="date-time"><label class="field">วันนัดหมาย<input name="date" type="date" required min="'+today()+'" value="'+today()+'" onchange="updateBookingPrice(this.form)"></label><label class="field">เวลา<select required name="time">'+['09:00','10:00','11:00','13:00','14:00','15:00','16:00'].map(t=>'<option>'+t+'</option>').join('')+'</select></label></div><label class="field">ชื่อผู้จอง (ใช้ชื่อทดลอง)<input name="name" required maxlength="60" placeholder="เช่น คุณเอ" value="'+esc(data.profile?.name||'')+'"></label><div id="bprice" class="notice"></div><button class="primary wide">ยืนยันการจองจำลอง</button><div class="muted">ไม่ต้องกรอกเบอร์โทรหรือข้อมูลบัตร ไม่มีการส่งการจองไปยังร้านจริง</div></form></div>'}
+function quote(s,i){let price=s.services[i][1],discount=data.plan==='PLUS'?Math.round(price*.1):0;return{price,discount,total:price-discount}}
+function updateBookingPrice(form){if(!form)return;let s=currentShop(),i=Number(form.service.value),q=quote(s,i),date=form.date.value;let times=[...form.time.options];times.forEach(o=>{o.disabled=data.bookings.some(b=>b.shopId===s.id&&b.date===date&&b.time===o.value&&b.status!=='cancelled')});if(form.time.selectedOptions[0]?.disabled){let next=times.find(o=>!o.disabled);form.time.value=next?next.value:''} $('bprice').textContent='ราคา ฿'+money(q.price)+(q.discount?' · ส่วนลด PLUS จำลอง ฿'+money(q.discount):'')+' · รวม ฿'+money(q.total)+' (ไม่เก็บเงินจริง)'}
+function makeBooking(e){e.preventDefault();let f=e.target,s=currentShop(),i=Number(f.service.value),q=quote(s,i),date=f.date.value,time=f.time.value,name=f.name.value.trim();if(!name||!date||date<today()||!time){toast('กรุณาเลือกวัน เวลา และชื่อทดลอง');return}if(data.bookings.some(b=>b.shopId===s.id&&b.date===date&&b.time===time&&b.status!=='cancelled')){toast('เวลานี้ถูกจองในเครื่องนี้แล้ว');return}let b={id:'BF-'+Date.now().toString(36).toUpperCase(),shopId:s.id,shop:s.name,service:s.services[i][0],date,time,name,total:q.total,status:'pending'};data.bookings.unshift(b);save();lastBooking=b;goto('receipt')}
+function receipt(){let b=lastBooking;if(!b)return '<div class="empty">ยังไม่มีการจอง</div>';return '<section class="panel receipt"><div class="avatar">✓</div><h2>ส่งคำขอจองจำลองแล้ว</h2><p class="muted">หมายเลข '+esc(b.id)+'</p><h3>'+esc(b.shop)+'</h3><p>'+esc(b.service)+' · '+fmt(b.date)+' '+esc(b.time)+'</p><p>ผู้จอง: '+esc(b.name)+'</p><p class="price">฿'+money(b.total)+'</p><div class="notice">สถานะรอการยืนยันจำลองจากเจ้าของร้าน ไม่ได้ติดต่อร้านจริงหรือชำระเงิน</div><p><button class="primary wide" onclick="goto(\'bookings\')">ดูคิวของฉัน</button></p><button class="secondary wide" onclick="goto(\'home\')">กลับหน้าแรก</button></section>'}
+const STAT={pending:'รอยืนยัน',confirmed:'ยืนยันแล้ว',completed:'เสร็จสิ้น',cancelled:'ยกเลิก'};
+function bookingCard(b,owner=false){return '<div class="booking"><div class="booking-top"><div><h3>'+esc(owner?b.name:b.shop)+'</h3><div class="muted">'+esc(b.id)+'</div></div><span class="tag">'+STAT[b.status]+'</span></div><p>'+esc(b.service)+' · '+fmt(b.date)+' เวลา '+esc(b.time)+'</p><p class="price">฿'+money(b.total)+'</p>'+((b.status==='pending'||b.status==='confirmed')?'<div class="owner-actions">'+(owner?'<button class="primary" onclick="statusBooking(\''+b.id+'\',\''+(b.status==='pending'?'confirmed':'completed')+'\')">'+(b.status==='pending'?'ยืนยันคิว':'เสร็จสิ้น')+'</button>':'')+'<button class="danger" onclick="statusBooking(\''+b.id+'\',\'cancelled\')">ยกเลิกคิว</button></div>':'')+'</div>'}
+function statusBooking(id,status){if(status==='cancelled'&&!confirm('ยกเลิกคิวจำลองนี้หรือไม่?'))return;let b=data.bookings.find(x=>x.id===id);if(b){b.status=status;save();render();toast('อัปเดตสถานะแล้ว')}}
+function bookings(){return '<h2>คิวของฉัน</h2><p class="muted">รายการจองจำลองในเบราว์เซอร์นี้</p>'+(data.bookings.length?data.bookings.map(b=>bookingCard(b)).join(''):'<div class="empty">ยังไม่มีการจอง<br><button class="primary" onclick="goto(\'search\')">ค้นหาร้านแล้วจองคิว</button></div>')}
+const PLANS={customer:[{id:'FREE',monthly:0,yearly:0,features:['ค้นหาร้านและจองคิว','บันทึกร้านโปรด','ดูประวัติการจอง']},{id:'PLUS',monthly:49,yearly:490,features:['ทุกสิทธิของ FREE','ส่วนลดจำลอง 10% เมื่อทดลองจอง','คูปองพิเศษ (ตัวอย่าง)','ป้ายสมาชิก PLUS']}],shop:[{id:'FREE',monthly:0,yearly:0,features:['หน้าร้านและรับคิวจำลอง','จัดการสถานะคิว']},{id:'PRO',monthly:299,yearly:2990,features:['ทุกสิทธิของ FREE','สรุปรายได้และกราฟการจอง','ระบบแจ้งเตือน (แนวคิด)']},{id:'BUSINESS',monthly:799,yearly:7990,features:['ทุกสิทธิของ PRO','เลือกจัดการหลายร้านตัวอย่าง','มุมมองจัดการหลายสาขา']}]};
+function membership(){let list=PLANS[audience],current=audience==='customer'?data.plan:data.shopPlan;return '<h2>สมาชิก BOOKFLOW</h2><div class="switch"><button class="'+(audience==='customer'?'on':'')+'" onclick="audience=\'customer\';render()">ลูกค้า</button><button class="'+(audience==='shop'?'on':'')+'" onclick="audience=\'shop\';render()">เจ้าของร้าน</button></div><div class="switch"><button class="'+(billing==='month'?'on':'')+'" onclick="billing=\'month\';render()">รายเดือน</button><button class="'+(billing==='year'?'on':'')+'" onclick="billing=\'year\';render()">รายปี</button></div><div class="notice">ทดลองเปลี่ยนแพ็กเกจได้ฟรี ไม่มีการสมัครจริง การเรียกเก็บเงิน หรือต่ออายุอัตโนมัติ</div><div class="plan-grid section">'+list.map(p=>{let active=current===p.id&&(p.id==='FREE'||(audience==='customer'?data.billing:data.shopBilling)===billing);return '<section class="plan '+(p.id==='PLUS'||p.id==='PRO'?'featured':'')+'"><div class="pill-row"><span class="tag '+(p.id==='PLUS'?'gold':'')+'">'+p.id+'</span>'+(active?'<span class="tag">กำลังทดลอง</span>':'')+'</div><div class="pricebig">฿'+money(billing==='month'?p.monthly:p.yearly)+'<small> /'+(billing==='month'?'เดือน':'ปี')+'</small></div><ul>'+p.features.map(x=>'<li>'+x+'</li>').join('')+'</ul><button class="'+(active?'secondary':'primary')+' wide" onclick="choosePlan(\''+p.id+'\')" '+(active?'disabled':'')+'>'+(active?'แพ็กเกจปัจจุบัน':'ทดลอง '+p.id)+'</button></section>'}).join('')+'</div><p class="muted">ราคาเป็นสมมติฐานสำหรับทดลองตลาด ไม่ใช่ข้อเสนอเก็บเงินจริง</p>'}
+function choosePlan(id){if(audience==='customer'&&!data.profile){toast('สร้างโปรไฟล์ทดลองก่อนเลือกสมาชิก');goto('signup');return}if(audience==='customer'){data.plan=id;data.billing=billing}else{data.shopPlan=id;data.shopBilling=billing;if(id!=='BUSINESS')data.ownerShop=1}save();render();toast('เปลี่ยนแพ็กเกจจำลองเป็น '+id+' แล้ว')}
+function profile(){return '<h2>โปรไฟล์</h2><section class="panel"><div class="profile-row"><div class="avatar">☺</div><div><h3>'+esc(data.profile?.name||'ผู้เยี่ยมชม')+'</h3><span class="tag '+(data.plan==='PLUS'?'gold':'')+'">'+data.plan+'</span><p class="muted">'+(data.profile?'โปรไฟล์ทดลองในเครื่องนี้':'ยังไม่ได้สร้างโปรไฟล์')+'</p></div></div><button class="primary wide" onclick="goto(\'signup\')">'+(data.profile?'แก้ไขโปรไฟล์':'สมัครสมาชิกฟรีแบบทดลอง')+'</button></section><div class="action-list"><button onclick="goto(\'favorites\')">♡ ร้านโปรด ('+data.favorites.length+')<span>›</span></button><button onclick="goto(\'bookings\')">▣ ประวัติการจอง<span>›</span></button><button onclick="audience=\'customer\';goto(\'membership\')">✦ จัดการสมาชิก<span>›</span></button><button onclick="goto(\'owner\')">▤ แดชบอร์ดเจ้าของร้าน<span>›</span></button><button onclick="audience=\'shop\';goto(\'membership\')">แพ็กเกจสำหรับร้านค้า<span>›</span></button><button onclick="resetDemo()">ล้างข้อมูลทดลองในเครื่อง<span>›</span></button></div>'}
+function signup(){return '<button class="back" onclick="goto(\'profile\')">กลับไปโปรไฟล์</button><h2>'+ (data.profile?'แก้ไขโปรไฟล์':'สมัครสมาชิก BOOKFLOW ฟรี')+'</h2><div class="panel"><form class="form" onsubmit="event.preventDefault();let n=this.elements.name.value.trim();if(!n){toast(\'กรุณากรอกชื่อทดลอง\');return}data.profile={name:n};save();goto(\'profile\');toast(\'บันทึกโปรไฟล์ทดลองแล้ว\')"><label class="field">ชื่อแสดงผล (ชื่อสมมุติ)<input name="name" required maxlength="60" value="'+esc(data.profile?.name||'')+'" placeholder="เช่น ZERO"></label><div class="notice">ไม่ใช่บัญชีจริง ไม่มีรหัสผ่าน อีเมล หรือการยืนยันตัวตน ข้อมูลเก็บเฉพาะในเบราว์เซอร์</div><button class="primary wide">บันทึกโปรไฟล์ทดลอง</button></form></div>'}
+function resetDemo(){if(!confirm('ล้างโปรไฟล์ แพ็กเกจ ร้านโปรด และการจองทดลองทั้งหมดในเครื่องนี้หรือไม่?'))return;data={...defaults,favorites:[],bookings:[]};save();goto('home');toast('ล้างข้อมูลทดลองแล้ว')}
+function owner(){let s=SHOPS.find(x=>x.id===data.ownerShop)||SHOPS[0],list=data.bookings.filter(b=>b.shopId===s.id),active=list.filter(b=>b.status!=='cancelled'),completed=list.filter(b=>b.status==='completed'),total=completed.reduce((a,b)=>a+b.total,0);let advanced=data.shopPlan!=='FREE';
+return '<button class="back" onclick="goto(\'profile\')">กลับไปโปรไฟล์</button><h2>แดชบอร์ดเจ้าของร้าน</h2><p class="muted">โหมดทดลองเจ้าของร้าน ไม่ใช่การเข้าสู่ระบบจริง</p><div class="panel"><span class="tag">'+data.shopPlan+'</span><h3>'+s.name+'</h3><p class="muted">ร้านตัวอย่าง · '+s.area+'</p>'+(data.shopPlan==='BUSINESS'?'<label class="field">เลือกร้านตัวอย่าง<select onchange="data.ownerShop=Number(this.value);save();render()">'+SHOPS.map(x=>'<option value="'+x.id+'" '+(s.id===x.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select></label>':'')+'<button class="secondary wide" onclick="audience=\'shop\';goto(\'membership\')">จัดการแพ็กเกจร้านค้า</button></div><div class="stats"><div class="stat"><strong>'+active.length+'</strong><span>คิวทั้งหมด</span></div><div class="stat"><strong>'+list.filter(b=>b.status==='pending').length+'</strong><span>รอยืนยัน</span></div><div class="stat"><strong>'+completed.length+'</strong><span>เสร็จสิ้น</span></div></div><div class="switch"><button class="'+(ownerTab==='overview'?'on':'')+'" onclick="ownerTab=\'overview\';render()">ภาพรวม</button><button class="'+(ownerTab==='queue'?'on':'')+'" onclick="ownerTab=\'queue\';render()">จัดการคิว</button></div>'+(ownerTab==='queue'?'<h3>รายการนัดหมายร้านนี้</h3>'+(list.length?list.map(b=>bookingCard(b,true)).join(''):'<div class="empty">ยังไม่มีคิวร้านนี้<br>ทดลองจองร้าน '+s.name+' ก่อน</div>'):advanced?'<div class="panel"><h3>รายได้จำลองจากคิวที่เสร็จแล้ว</h3><div class="pricebig">฿'+money(total)+'</div><p class="muted">เฉพาะการจองในเบราว์เซอร์นี้</p></div><div class="panel"><h3>สรุปสถานะคิว</h3>'+Object.keys(STAT).map(k=>{let n=list.filter(b=>b.status===k).length;return '<div class="barrow"><span class="muted">'+STAT[k]+'</span><div class="bar"><i style="width:'+(list.length?n/list.length*100:0)+'%"></i></div><b>'+n+'</b></div>'}).join('')+'</div>':'<div class="panel"><h3>🔒 รายงานสำหรับ PRO และ BUSINESS</h3><p class="muted">ทดลองอัปเกรดเพื่อดูสรุปรายได้และกราฟคิว</p><button class="primary wide" onclick="audience=\'shop\';goto(\'membership\')">ดูแพ็กเกจร้านค้า</button></div>')}
+function render(){const views={home,search,detail,book,receipt,bookings,membership,profile,signup,owner,favorites:()=>'<button class="back" onclick="goto(\'profile\')">กลับไปโปรไฟล์</button><h2>ร้านโปรด</h2><div class="section">'+cards(SHOPS.filter(s=>data.favorites.includes(s.id)))+'</div>'};$('app').innerHTML=(views[page]||home)();nav();if(page==='book')updateBookingPrice($('app').querySelector('form'))}
 render();
 </script>
 </body>

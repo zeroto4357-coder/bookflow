@@ -1,0 +1,156 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://zeroto4357-coder.github.io/bookflow/?utm_source=chatgpt.com
+Subject: =?utf-8?Q?BOOKFLOW=20|=20=E0=B8=84=E0=B9=89=E0=B8=99=E0=B8=AB=E0=B8=B2=E0?=
+ =?utf-8?Q?=B9=81=E0=B8=A5=E0=B8=B0=E0=B8=88=E0=B8=AD=E0=B8=87=E0=B8=9A=E0?=
+ =?utf-8?Q?=B8=A3=E0=B8=B4=E0=B8=81=E0=B8=B2=E0=B8=A3?=
+Date: Sat, 19 Dec 2026 05:38:47 GMT
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--aBvLyWmAeuMXiKhVwTLv59imIp0akBMZlYOyy91PpR----"
+
+
+------MultipartBoundary--aBvLyWmAeuMXiKhVwTLv59imIp0akBMZlYOyy91PpR----
+Content-Type: text/html
+Content-ID: <frame-38A2D132CC565370C45631AAF4365923@mhtml.blink>
+Content-Transfer-Encoding: binary
+Content-Location: https://zeroto4357-coder.github.io/bookflow/?utm_source=chatgpt.com
+
+<!DOCTYPE html><html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="cid:css-f100e734-eb52-4e53-b2a0-9a2e1885b1e2@mhtml.blink" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOOKFLOW | ค้นหาและจองบริการ</title>
+
+</head>
+<body>
+<header>
+<div class="brand">✦ BOOKFLOW</div>
+<div class="sub">ค้นพบร้านที่ใช่ จองง่ายในที่เดียว</div>
+<h1>วันนี้อยากใช้บริการอะไร?</h1>
+<p>ค้นหาร้านตัดผม ทำเล็บ สักลาย และบริการใกล้ตัว</p>
+<input id="search" placeholder="🔎 ค้นหาชื่อร้านหรือบริการ...">
+</header>
+<main>
+<section id="home">
+<div class="chips">
+<button class="active" data-c="all">ทั้งหมด</button>
+<button data-c="hair">💈 ตัดผม</button>
+<button data-c="nail">💅 ทำเล็บ</button>
+<button data-c="tattoo">🖋️ สักลาย</button>
+<button data-c="car">🚗 ล้างรถ</button>
+</div>
+<h2>ร้านตัวอย่าง</h2>
+<div id="results"><article class="card">
+<div class="icon">💈</div>
+<h3>PONG BARBER STUDIO</h3>
+<p class="muted">📍 พัทลุง · ★★★★★ 4.9 (รีวิวจำลอง)</p>
+<div class="row">
+<span class="price">เริ่ม 150 บาท</span>
+<button style="width:auto">ดูร้าน / จอง</button>
+</div></article><article class="card">
+<div class="icon">💅</div>
+<h3>BLOOM NAIL STUDIO</h3>
+<p class="muted">📍 ควนขนุน · ★★★★★ 4.8 (รีวิวจำลอง)</p>
+<div class="row">
+<span class="price">เริ่ม 199 บาท</span>
+<button style="width:auto">ดูร้าน / จอง</button>
+</div></article><article class="card">
+<div class="icon">🖋️</div>
+<h3>INK THEORY TATTOO</h3>
+<p class="muted">📍 หาดใหญ่ · ★★★★★ 4.9 (รีวิวจำลอง)</p>
+<div class="row">
+<span class="price">เริ่ม 800 บาท</span>
+<button style="width:auto">ดูร้าน / จอง</button>
+</div></article><article class="card">
+<div class="icon">🚗</div>
+<h3>SHINE CAR WASH</h3>
+<p class="muted">📍 พัทลุง · ★★★★★ 4.7 (รีวิวจำลอง)</p>
+<div class="row">
+<span class="price">เริ่ม 120 บาท</span>
+<button style="width:auto">ดูร้าน / จอง</button>
+</div></article></div>
+</section>
+<section id="detail">
+<button class="back">← กลับไปค้นหาร้าน</button>
+<div class="card">
+<div id="detailBody"></div>
+<label>เลือกบริการ</label>
+<select id="service"></select>
+<p>วันที่ต้องการ</p>
+<input id="date" type="date" style="margin:0" min="2026-12-19">
+<p>เวลา</p>
+<select id="time">
+<option>09:00</option>
+<option>10:00</option>
+<option>11:00</option>
+<option>13:00</option>
+<option>14:00</option>
+<option>15:00</option>
+<option>16:00</option>
+</select>
+<p>ชื่อผู้จอง (ทดลอง)</p>
+<input id="customer" placeholder="เช่น คุณเอ" style="margin:0">
+<p></p>
+<button>ยืนยันการจองจำลอง</button>
+</div>
+</section>
+<section id="done" class="card"></section>
+</main>
+<footer>BOOKFLOW DEMO · ร้าน ราคา และรีวิวทั้งหมดเป็นข้อมูลสมมุติ · ไม่มีฐานข้อมูลจริง</footer>
+
+
+
+</body></html>
+------MultipartBoundary--aBvLyWmAeuMXiKhVwTLv59imIp0akBMZlYOyy91PpR----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-f100e734-eb52-4e53-b2a0-9a2e1885b1e2@mhtml.blink
+
+@charset "utf-8";
+
+* { box-sizing: border-box; }
+
+body { margin: 0px; font-family: system-ui, sans-serif; background: rgb(244, 247, 251); color: rgb(23, 40, 62); }
+
+header { background: linear-gradient(135deg, rgb(16, 41, 64), rgb(36, 91, 128)); color: white; padding: 28px 18px 35px; }
+
+main { max-width: 700px; margin: auto; padding: 18px; }
+
+.brand { font-weight: 900; letter-spacing: 1px; font-size: 22px; }
+
+.sub { opacity: 0.8; font-size: 13px; }
+
+h1 { font-size: 27px; margin: 24px 0px 8px; }
+
+input, select, button { font: inherit; border-radius: 12px; padding: 13px; border: 1px solid rgb(215, 224, 235); width: 100%; }
+
+input { margin-top: 18px; }
+
+button { background: rgb(23, 111, 189); color: rgb(255, 255, 255); border: 0px; font-weight: 700; cursor: pointer; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 15px 0px; }
+
+.chips button { white-space: nowrap; width: auto; background: rgb(230, 237, 247); color: rgb(32, 62, 91); padding: 10px 14px; }
+
+.chips button.active { background: rgb(23, 111, 189); color: white; }
+
+.card { background: white; border-radius: 18px; padding: 18px; margin: 13px 0px; box-shadow: rgba(23, 40, 62, 0.05) 0px 5px 22px; }
+
+.icon { font-size: 36px; }
+
+.muted { color: rgb(102, 120, 140); font-size: 14px; }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.price { font-weight: 800; }
+
+.tag { color: rgb(193, 138, 19); }
+
+#detail, #done { display: none; }
+
+.back { background: rgb(230, 237, 247); color: rgb(32, 62, 91); margin-bottom: 15px; }
+
+.service { padding: 12px; border: 1px solid rgb(220, 229, 238); border-radius: 12px; margin: 8px 0px; }
+
+footer { text-align: center; padding: 28px; color: rgb(116, 131, 150); font-size: 12px; }
+------MultipartBoundary--aBvLyWmAeuMXiKhVwTLv59imIp0akBMZlYOyy91PpR------
